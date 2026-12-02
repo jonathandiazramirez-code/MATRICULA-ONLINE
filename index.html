@@ -2178,8 +2178,9 @@ function pintarPersonas() {
     CAMPOS_PERSONA.forEach(function (c) {
       var id = "f-" + p.id + "-" + c.k;
       var span = c.w === 3 ? " span3" : "";
+      var attrs = c.k === \"cedula\" ? ' maxlength=\"20\" inputmode=\"numeric\"' : '';
       html += '<div class="' + span.trim() + '"><label class="f">' + esc(c.l) +
-        (c.req ? ' <span class="req">*</span>' : '') + '</label><input type="text" id="' + id + '"></div>';
+        (c.req ? ' <span class="req">*</span>' : '') + '</label><input type="text" id="' + id + '"' + attrs + '></div>';
     });
     html += '</div>';
   });
@@ -2202,7 +2203,7 @@ function marcarRadio(idBox, malo) {
 function cedulaOk(v) {
   if (!v) return true;
   var d = v.replace(/[^\d]/g, "");
-  return d.length >= 9 && d.length <= 10;
+  return d.length >= 1 && d.length <= 20;
 }
 function validar() {
   var fallos = [];
